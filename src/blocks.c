@@ -52,6 +52,7 @@ typedef enum {
     Event__CUSTOM_KEY,
     Event__ACTIVE_ENTRY,
     Event__SELECT_ENTRY, 
+    Event__SELECT_ENTRY_ALT,
     Event__DELETE_ENTRY, 
     Event__EXEC_CUSTOM_INPUT
 } Event;
@@ -61,6 +62,7 @@ static const char *event_enum_labels[] = {
     "CUSTOM_KEY",
     "ACTIVE_ENTRY", 
     "SELECT_ENTRY", 
+    "SELECT_ENTRY_ALT", 
     "DELETE_ENTRY", 
     "EXEC_CUSTOM_INPUT"
 };
@@ -70,6 +72,7 @@ static const char *event_labels[] = {
     "custom key",
     "active entry",
     "select entry",
+    "select entry alt",
     "delete entry",
     "execute custom input"
 };
@@ -418,6 +421,12 @@ static ModeMode blocks_mode_result ( Mode *sw, int mretv, char **input, unsigned
         blocks_mode_private_data_write_to_channel(data, Event__ACTIVE_ENTRY, lineData->text, lineData->data);
         blocks_mode_private_data_write_to_channel(data, Event__CUSTOM_KEY, str, "");
 
+        retv = RELOAD_DIALOG;
+    } else if ( ( mretv & MENU_CUSTOM_ACTION ) ) {
+        if(selected_line >= pageData->lines->len){ return RELOAD_DIALOG; }
+        LineData * lineData = &g_array_index (pageData->lines, LineData, selected_line);
+        if (lineData->nonselectable) { return RELOAD_DIALOG; }
+        blocks_mode_private_data_write_to_channel(data, Event__SELECT_ENTRY_ALT, lineData->text, lineData->data);
         retv = RELOAD_DIALOG;
     } else if ( ( mretv & MENU_OK ) ) {
         if(selected_line >= pageData->lines->len){ return RELOAD_DIALOG; }
