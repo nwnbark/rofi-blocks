@@ -24,6 +24,7 @@ static void blocks_mode_private_data_update_input_format(BlocksModePrivateData *
 static void blocks_mode_private_data_update_close_on_child_exit(BlocksModePrivateData * data);
 static void blocks_mode_private_data_update_lines(BlocksModePrivateData * data);
 static void blocks_mode_private_data_update_focus_entry(BlocksModePrivateData * data);
+static void blocks_mode_private_data_update_unmap(BlocksModePrivateData * data);
 
 
 
@@ -86,6 +87,7 @@ void blocks_mode_private_data_update_page(BlocksModePrivateData * data){
     blocks_mode_private_data_update_input_format(data);
     blocks_mode_private_data_update_lines(data);
     blocks_mode_private_data_update_focus_entry(data);
+    blocks_mode_private_data_update_unmap(data);
     data->paintNumber = 0;
 }
 
@@ -112,6 +114,9 @@ static void blocks_mode_private_data_update_input_action(BlocksModePrivateData *
     }
 }
 
+static void blocks_mode_private_data_update_unmap(BlocksModePrivateData * data){
+    data->unmap = json_object_get_int_member_or_else(data->root, "unmap", 0);
+}
 
 static void blocks_mode_private_data_update_message(BlocksModePrivateData * data){
     const gchar* memberVal = json_object_get_nullable_string_member_or_else(data->root, "message", UNDEFINED);

@@ -27,6 +27,7 @@ typedef struct
     GString * input_format;
     InputAction input_action;
     gint64 entry_to_focus;
+    gboolean unmap;
 
     JsonParser *parser;
     JsonObject *root;

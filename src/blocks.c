@@ -40,6 +40,7 @@ void rofi_view_set_selected_line ( const RofiViewState *state, unsigned int sele
 unsigned int rofi_view_get_next_position ( const RofiViewState *state );
 void rofi_view_handle_text ( RofiViewState *state, char *text );
 void rofi_view_clear_input ( RofiViewState *state );
+extern void rofi_view_hide ( void );
 G_MODULE_EXPORT Mode mode;
 
 
@@ -219,6 +220,10 @@ static gboolean on_new_input ( GIOChannel *source, GIOCondition UNUSED(condition
         bool willFocusToEntry = entry_to_focus >= 0;
         bool isFirstPaint = data->paintNumber == 0;
 
+        if(data->unmap){
+            data->unmap = 0;
+            rofi_view_hide();
+        }
 
         if(overlayChanged){
             RofiViewState * state = rofi_view_get_active();
